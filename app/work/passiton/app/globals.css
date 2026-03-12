@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Two-color system: warm off-white + near-black. All hierarchy via grays. */
+
+:root {
+  /* Bright mode */
+  --bg:        #FAF8F2;   /* page background */
+  --fg-high:   #1A1A1A;   /* headings, primary text */
+  --fg-mid:    #4A4A4A;   /* body text, labels */
+  --fg-low:    #7A7A7A;   /* captions, secondary labels */
+  --fg-ghost:  #B0B0B0;   /* disabled, decorative */
+  --surface-1: #F2EFE8;   /* card / slight lift */
+  --surface-2: #E8E4DC;   /* inner card / deeper lift */
+  --border-color: #D4D0C8; /* borders */
+
+  --background: var(--bg);
+  --foreground: var(--fg-high);
+  --card: var(--surface-1);
+  --card-foreground: var(--fg-high);
+  --popover: var(--surface-1);
+  --popover-foreground: var(--fg-high);
+  --primary: var(--fg-high);
+  --primary-foreground: var(--bg);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--fg-high);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--fg-low);
+  --accent: var(--fg-high);
+  --accent-foreground: var(--bg);
+  --destructive: var(--fg-high);
+  --destructive-foreground: var(--bg);
+  --border: var(--border-color);
+  --input: var(--border-color);
+  --ring: var(--fg-ghost);
+  --chart-1: var(--fg-high);
+  --chart-2: var(--fg-mid);
+  --chart-3: var(--fg-low);
+  --chart-4: var(--fg-ghost);
+  --chart-5: var(--surface-2);
+  --radius: 0.625rem;
+  --sidebar: var(--bg);
+  --sidebar-foreground: var(--fg-high);
+  --sidebar-primary: var(--fg-high);
+  --sidebar-primary-foreground: var(--bg);
+  --sidebar-accent: var(--surface-1);
+  --sidebar-accent-foreground: var(--fg-high);
+  --sidebar-border: var(--border-color);
+  --sidebar-ring: var(--fg-ghost);
+}
+
+.dark {
+  /* Dark mode: inverted grays */
+  --bg:        #141412;   /* page background */
+  --fg-high:   #EDEAE2;   /* headings, primary text */
+  --fg-mid:    #B8B4AC;   /* body text, labels */
+  --fg-low:    #7C7870;   /* captions, secondary labels */
+  --fg-ghost:  #4A4844;   /* disabled, decorative */
+  --surface-1: #1E1C1A;   /* card / slight lift */
+  --surface-2: #272420;   /* inner card / deeper lift */
+  --border-color: #2E2B27; /* borders */
+
+  --background: var(--bg);
+  --foreground: var(--fg-high);
+  --card: var(--surface-1);
+  --card-foreground: var(--fg-high);
+  --popover: var(--surface-1);
+  --popover-foreground: var(--fg-high);
+  --primary: var(--fg-high);
+  --primary-foreground: var(--bg);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--fg-high);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--fg-low);
+  --accent: var(--fg-high);
+  --accent-foreground: var(--bg);
+  --destructive: var(--fg-high);
+  --destructive-foreground: var(--bg);
+  --border: var(--border-color);
+  --input: var(--border-color);
+  --ring: var(--fg-ghost);
+  --chart-1: var(--fg-high);
+  --chart-2: var(--fg-mid);
+  --chart-3: var(--fg-low);
+  --chart-4: var(--fg-ghost);
+  --chart-5: var(--surface-2);
+  --sidebar: var(--bg);
+  --sidebar-foreground: var(--fg-high);
+  --sidebar-primary: var(--fg-high);
+  --sidebar-primary-foreground: var(--bg);
+  --sidebar-accent: var(--surface-1);
+  --sidebar-accent-foreground: var(--fg-high);
+  --sidebar-border: var(--border-color);
+  --sidebar-ring: var(--fg-ghost);
+}
+
+@theme inline {
+  --font-sans: 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+  --font-mono: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
